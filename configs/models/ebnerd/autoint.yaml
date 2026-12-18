@@ -1,0 +1,20 @@
+model:
+  latent_dim: 16
+  projection_dim: 128
+  mlp_dims:
+  - 1024
+  - 512
+  - 256
+  dropout: 0.0
+  batch_norm: true
+  attn_layers: 3
+  attn_heads: 2
+  attn_size: 64
+  attn_use_residual: true
+training:
+  lr: 0.001
+  l2: 1.0e-07
+  batch_size: 512
+  optim: adam
+  max_epochs: 20
+  early_stop_patience: 5

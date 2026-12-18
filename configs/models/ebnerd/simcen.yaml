@@ -1,0 +1,24 @@
+model:
+  latent_dim: 16
+  projection_dim: 128
+  hidden_unit:
+  - 480
+  - 480
+  - 480
+  dropout: 0.0
+  batch_norm: true
+  cl_temperature: 0.1
+  alpha: 0.5
+  ego_dropout: 0.0
+  v1_dropout: 0.0
+  v2_dropout: 0.0
+  ego_batch_norm: true
+  v1_batch_norm: true
+  v2_batch_norm: true
+training:
+  lr: 0.001
+  l2: 1.0e-07
+  batch_size: 512
+  optim: adam
+  max_epochs: 20
+  early_stop_patience: 5

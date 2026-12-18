@@ -1,0 +1,66 @@
+# Dataset paths, feature selections and model settings.
+tiktok:
+  name: tiktok
+  data_dir: data/processed/tiktok
+  id_feature_num: 16030
+  min_item_id: 9320
+  min_user_id: 1
+  use_mm_features:
+  - id
+  - image
+  - text
+  - audio
+  use_mm_seq_features:
+  - id
+  - image
+  - text
+  - audio
+  user_features:
+  - id
+antm2c:
+  name: antm2c
+  data_dir: data/processed/antm2c
+  id_feature_num: 152491
+  min_item_id: 67625
+  min_user_id: 0
+  use_mm_features:
+  - id
+  - image
+  - text
+  use_mm_seq_features:
+  - id
+  - image
+  - text
+  user_features:
+  - id
+  - text
+microlens:
+  name: microlens
+  data_dir: data/processed/microlens
+  id_feature_num: 1091718
+  min_item_id: 1000001
+  min_user_id: 1
+  user_features:
+  - id
+  use_mm_features:
+  - id
+  - image
+  - text
+  use_mm_seq_features:
+  - id
+  - image
+  - text
+ebnerd:
+  id_embedding_dim: 16
+  name: ebnerd
+  data_dir: data/processed/ebnerd
+  user_features:
+  - id
+  use_mm_features:
+  - id
+  - image
+  - text
+  use_mm_seq_features:
+  - id
+  - image
+  - text

@@ -1,0 +1,15 @@
+include README.md
+include LICENSE
+include environment.yml
+include data/README.md
+recursive-include configs *.yaml
+include configs/models/README.md
+include scripts/*.sh
+recursive-include tests *.py *.json
+global-exclude *.pdf
+global-exclude *.py[cod]
+global-exclude __pycache__
+
+recursive-include src/mmctr/analysis *.md
+
+prune docs

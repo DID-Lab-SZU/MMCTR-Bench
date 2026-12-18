@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "baseline_id": "dnn_id_cpu",
+  "scope": "Synthetic CPU behavior only; not a dataset or paper metric baseline.",
+  "entrypoint": "mmctr.models.common.registry.create_model",
+  "model_name": "dnn",
+  "model_config": {
+    "model_name": "dnn",
+    "latent_dim": 4,
+    "projection_dim": 4,
+    "mlp_dims": [
+      8
+    ],
+    "dropout": 0.0,
+    "batch_norm": false
+  },
+  "train_config": {
+    "seed": 2025,
+    "early_stop_patience": 1,
+    "cuda": -1,
+    "max_epochs": 1,
+    "log_interval": 1,
+    "optim": "adam",
+    "lr": 0.001,
+    "l2": 0.0
+  },
+  "data_config": {
+    "seq_len": 3,
+    "id_fields_num": 2,
+    "id_feature_num": 16,
+    "use_mm_features": [
+      "id"
+    ],
+    "mm_dims": {
+      "id": 0
+    },
+    "use_mm_seq_features": [
+      "id"
+    ],
+    "mm_seq_dims": {
+      "id": 0
+    }
+  },
+  "inputs": {
+    "features": {
+      "id": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    "history_features": {
+      "id": [
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          6,
+          5,
+          4
+        ],
+        [
+          8,
+          7,
+          6
+        ]
+      ]
+    },
+    "labels": [
+      [
+        0.0
+      ],
+      [
+        1.0
+      ],
+      [
+        0.0
+      ],
+      [
+        1.0
+      ]
+    ]
+  },
+  "expected": {
+    "logits": [
+      0.14670997858047485,
+      0.14488938450813293,
+      0.15457917749881744,
+      0.16199442744255066
+    ],
+    "loss": 0.6953403949737549,
+    "parameter_count": 205
+  },
+  "tolerance": {
+    "absolute": 1e-06,
+    "relative": 1e-06
+  },
+  "validation_environment": {
+    "os": "Linux",
+    "python": "3.8.20",
+    "torch": "1.13.1+cu117",
+    "numpy": "1.23.5",
+    "device": "cpu"
+  }
+}

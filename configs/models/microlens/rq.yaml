@@ -1,0 +1,9 @@
+model:
+  n_levels: 3
+  codebook_size: 1024
+  random_state: 42
+  n_init: 5
+  max_iter: 20
+  tol: 1e-4
+training:
+  batch_size: 512

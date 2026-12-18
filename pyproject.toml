@@ -1,0 +1,105 @@
+[build-system]
+requires = ["setuptools>=68", "wheel>=0.41"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmctr-bench"
+version = "0.1.0"
+description = "A benchmark for multimodal click-through-rate recommendation models"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8,<3.9"
+dependencies = [
+    "numpy>=1.19.2,<1.24",
+    "PyYAML>=6.0,<7",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/DID-Lab-SZU/MMCTR-Bench"
+
+[project.scripts]
+mmctr = "mmctr.cli:main"
+
+[project.optional-dependencies]
+training = [
+    "scikit-learn>=1.0,<1.4",
+    "torch>=1.13.1,<2.0",
+]
+ci = [
+    "Pillow>=9,<11",
+    "pyarrow>=8,<18",
+]
+data = [
+    "pyarrow>=8,<18",
+]
+multimodal = [
+    "Pillow>=9,<11",
+    "transformers>=4.30,<4.47",
+]
+dev = [
+    "build>=1,<2",
+    "mypy>=1.8,<1.11",
+    "pytest>=7,<9",
+    "pytest-cov>=4,<6",
+    "ruff>=0.5,<0.9",
+    "types-PyYAML>=6,<7",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+include = ["mmctr", "mmctr.*"]
+
+[tool.setuptools.package-data]
+"mmctr.analysis" = ["README.md", "*/README.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+include = ["src/mmctr/**/*.py", "tests/**/*.py"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["mmctr"]
+data_file = ".cache/coverage/.coverage"
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.mypy]
+python_version = "3.8"
+mypy_path = "src"
+explicit_package_bases = true
+follow_imports = "skip"
+files = ["src/mmctr"]
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_configs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = [
+    "PIL",
+    "PIL.*",
+    "pyarrow",
+    "pyarrow.*",
+    "transformers",
+    "transformers.*",
+]
+ignore_missing_imports = true

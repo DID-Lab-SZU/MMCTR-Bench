@@ -1,0 +1,10 @@
+model:
+  latent_dim: 128
+  projection_dim: 128
+training:
+  lr: 0.001
+  l2: 1.0e-07
+  batch_size: 512
+  optim: adam
+  max_epochs: 20
+  early_stop_patience: 5

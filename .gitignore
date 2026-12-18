@@ -1,0 +1,81 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging and build output
+*.egg-info/
+*.egg
+build/
+dist/
+wheels/
+
+# Test, lint, type-check, and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local Python environments
+.venv/
+venv/
+env/
+
+# Editors, local AI-assistant context, and operating-system metadata
+.vscode/
+.idea/
+.codebuddy/
+/AGENTS.md
+/REFACTORING_PLAN.md
+/MMCTR_Benchmark.pdf
+/MMCTR_Benchmark*.pdf
+.codex/
+.agents/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Local configuration, environment files, and secrets
+.env
+.env.*
+!.env.example
+
+# Raw and processed datasets
+data/raw/
+data/processed/
+
+# Experiment, tuning, log, checkpoint, and generated report output
+outputs/**
+!outputs/.gitkeep
+reports/figures/
+checkpoints/
+runs/
+wandb/
+mlruns/
+ray_results/
+*.log
+*.pt
+*.pth
+*.ckpt
+
+# Local experiment drivers and development reports
+/local/archive/
+/scripts/run_ebnerd_id16*_once.py
+
+# Temporary files
+.cache/
+.tmp/
+downloads/
+*.tmp
+*.temp
+~$*
+
+# Local documentation, progress and audits
+/docs/
