@@ -40,13 +40,7 @@ class DNN_mm_seq(_SequenceMultimodalModel):
             batch_norm=self.batch_norm,
             activation="relu",
         )
-        self.out_put = MultiLayerPerceptron(
-            self.mlp_dims[-1],
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.out_put = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def forward_batch(self, batch: Batch) -> ModelOutput:
         """Score fused target/history features together with the user branch."""

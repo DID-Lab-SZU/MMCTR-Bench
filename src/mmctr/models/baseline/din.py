@@ -41,9 +41,7 @@ class DIN(BaseSeqModel):
         self.dnn = MultiLayerPerceptron(
             projection_dim * 3, mlp_dims, dropout, batch_norm=batch_norm
         )
-        self.out_put = MultiLayerPerceptron(
-            mlp_dims[-1], [1], dropout, batch_norm=batch_norm, activation=None
-        )
+        self.out_put = torch.nn.Linear(mlp_dims[-1], 1)
 
     def forward_batch(self, batch: Batch) -> ModelOutput:
         """Attend to history IDs using the target item and return one logit per row."""

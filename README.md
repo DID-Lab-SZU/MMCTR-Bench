@@ -177,6 +177,20 @@ Individual runs may vary with the seed and environment.
 </details>
 
 
+## Citation
+
+If you use MMCTR-Bench in your research, please cite [our paper](https://doi.org/10.1145/3862868.3871586).
+
+```bibtex
+@inproceedings{hao2027mmctrbench,
+  author    = {Kailiang Hao and Chaohua Yang and Xiongda Chen and Jintao Huang and Yonglin Wei and Dugang Liu and Xing Tang and Xiuqiang He and Zhong Ming},
+  title     = {MMCTR-Bench: A Comprehensive and Diagnostic Benchmark for Multimodal Click-Through Rate Prediction},
+  booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD '27)},
+  year      = {2027},
+  doi       = {10.1145/3862868.3871586}
+}
+```
+
 ## Contact
 
 If you have any issues or ideas, feel free to contact us (kailianghao12@gmail.com)

@@ -195,13 +195,7 @@ class M3SRec(_SequenceMultimodalModel):
             self.dropout,
             batch_norm=self.batch_norm,
         )
-        self.output = MultiLayerPerceptron(
-            self.mlp_dims[-1],
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def _add_embeddings(self, sequences: Sequence[torch.Tensor]) -> Sequence[torch.Tensor]:
         encoded = []

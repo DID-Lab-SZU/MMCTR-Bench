@@ -42,13 +42,7 @@ class MAKE(_SequenceMultimodalModel):
             batch_norm=self.batch_norm,
             activation="relu",
         )
-        self.out_put = MultiLayerPerceptron(
-            self.mlp_dims[-1],
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.out_put = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def forward_batch(self, batch: Batch) -> ModelOutput:
         """Combine target-aware history attention with similarity-bin counts."""

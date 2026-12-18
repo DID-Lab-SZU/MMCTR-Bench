@@ -169,13 +169,7 @@ class _PooledMultimodalModel(BaseSeqModel):
             batch_norm=self.batch_norm,
             activation="relu",
         )
-        output = MultiLayerPerceptron(
-            self.mlp_dims[-1],
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        output = torch.nn.Linear(self.mlp_dims[-1], 1)
         return hidden, output
 
 

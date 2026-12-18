@@ -62,9 +62,7 @@ class AdaptedDNNFusion(_SequenceMultimodalModel):
         self.dnn = MultiLayerPerceptron(
             predictor_dim, self.mlp_dims, self.dropout, batch_norm=self.batch_norm
         )
-        self.output = MultiLayerPerceptron(
-            self.mlp_dims[-1], [1], self.dropout, batch_norm=self.batch_norm, activation=None
-        )
+        self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def forward_batch(self, batch: Batch) -> ModelOutput:
         target, history = self.project_target(batch), self.project_history(batch)
@@ -137,9 +135,7 @@ class AdaptedSimilarityFusion(_SequenceMultimodalModel):
         self.dnn = MultiLayerPerceptron(
             predictor_dim, self.mlp_dims, self.dropout, batch_norm=self.batch_norm
         )
-        self.output = MultiLayerPerceptron(
-            self.mlp_dims[-1], [1], self.dropout, batch_norm=self.batch_norm, activation=None
-        )
+        self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     @staticmethod
     def _similarity(target, history, names):
@@ -232,9 +228,7 @@ class AdaptedAttentionFusion(_SequenceMultimodalModel):
                 self.dropout,
                 batch_norm=self.batch_norm,
             )
-            self.output = MultiLayerPerceptron(
-                self.mlp_dims[-1], [1], self.dropout, batch_norm=self.batch_norm, activation=None
-            )
+            self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def forward_batch(self, batch: Batch) -> ModelOutput:
         from mmctr.models.mm_models.em3 import EM3

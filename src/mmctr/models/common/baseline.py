@@ -57,10 +57,9 @@ class _PooledIdBaseline(BaseSeqModel):
             activation="relu",
         )
 
-    def make_output(self, input_dim: int) -> MultiLayerPerceptron:
-        return MultiLayerPerceptron(
-            input_dim, [1], self.dropout, batch_norm=self.batch_norm, activation=None
-        )
+    @staticmethod
+    def make_output(input_dim: int) -> torch.nn.Linear:
+        return torch.nn.Linear(input_dim, 1)
 
 
 __all__ = ["_PooledIdBaseline"]

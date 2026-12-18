@@ -11,8 +11,8 @@ model:
   cic_tau: 0.1
   cic_weight: 0.1
 training:
-  lr: 0.001
-  l2: 1.0e-07
+  lr: 0.0001
+  l2: 1.0e-05
   batch_size: 512
   optim: adam
   max_epochs: 20

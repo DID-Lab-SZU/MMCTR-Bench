@@ -11,7 +11,7 @@ model:
   cic_tau: 0.1
   cic_weight: 0.1
 training:
-  lr: 0.001
+  lr: 0.0005
   l2: 1.0e-07
   batch_size: 512
   optim: adam

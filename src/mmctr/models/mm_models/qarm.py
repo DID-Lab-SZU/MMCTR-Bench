@@ -60,13 +60,7 @@ class QARM(_QuantizedSequenceModel):
             self.dropout,
             batch_norm=self.batch_norm,
         )
-        self.output = MultiLayerPerceptron(
-            self.mlp_dims[-1],
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def _encode(self, name: str, values: torch.Tensor) -> torch.Tensor:
         denominator = values.norm(dim=-1, keepdim=True).clamp_min(1e-8)

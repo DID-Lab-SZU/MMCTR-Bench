@@ -153,13 +153,7 @@ class GMMF(_SequenceMultimodalModel):
             self.dropout,
             batch_norm=self.batch_norm,
         )
-        self.output = MultiLayerPerceptron(
-            self.mlp_dims[-1],
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
         self.prediction_fusion = ConcatenateFusion(("id",) + self.modal_names, self.projection_dim)
         self.sequence_fusion: Optional[torch.nn.Module] = None
 

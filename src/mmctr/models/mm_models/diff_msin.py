@@ -234,13 +234,7 @@ class Diff_MSIN(_SequenceMultimodalModel):
             self.dropout,
             batch_norm=self.batch_norm,
         )
-        self.output = MultiLayerPerceptron(
-            self.projection_dim,
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.output = torch.nn.Linear(self.projection_dim, 1)
 
     def _expert_outputs(
         self,

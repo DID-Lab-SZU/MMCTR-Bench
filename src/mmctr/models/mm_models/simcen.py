@@ -6,7 +6,6 @@ import torch
 
 from mmctr.core import Batch, ContractError, ModelOutput
 from mmctr.models.common.multimodal import _PooledMultimodalModel
-from mmctr.models.common.layers import MultiLayerPerceptron
 from mmctr.models.common.components.fusion import ConcatenateFusion
 
 
@@ -160,13 +159,7 @@ class SimCEN(_PooledMultimodalModel):
                 bool(model_config.get("v2_batch_norm", True)),
             ),
         )
-        self.out_put = MultiLayerPerceptron(
-            hidden_dims[-1] + self.context_dim,
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.out_put = torch.nn.Linear(hidden_dims[-1] + self.context_dim, 1)
         self.prediction_fusion = ConcatenateFusion(("ego", "view1", "view2"), hidden_dims[-1] // 3)
         self.sequence_fusion: Optional[torch.nn.Module] = None
 

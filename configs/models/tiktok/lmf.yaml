@@ -11,7 +11,7 @@ model:
   fusion_dim: 32
 training:
   lr: 0.001
-  l2: 1.0e-07
+  l2: 1.0e-06
   batch_size: 512
   optim: adam
   max_epochs: 20

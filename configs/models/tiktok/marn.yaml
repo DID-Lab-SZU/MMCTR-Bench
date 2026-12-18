@@ -9,8 +9,8 @@ model:
   batch_norm: true
   lambda0: 0.05
 training:
-  lr: 0.001
-  l2: 1.0e-07
+  lr: 0.005
+  l2: 1.0e-05
   batch_size: 512
   optim: adam
   max_epochs: 20

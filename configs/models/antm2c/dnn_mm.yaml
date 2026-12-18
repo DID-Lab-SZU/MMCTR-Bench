@@ -10,7 +10,7 @@ model:
   modal_fusion_method: cat
 training:
   lr: 0.001
-  l2: 1.0e-07
+  l2: 5.0e-05
   batch_size: 512
   optim: adam
   max_epochs: 20

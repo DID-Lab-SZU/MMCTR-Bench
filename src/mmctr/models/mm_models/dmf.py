@@ -137,13 +137,7 @@ class DMF(_SequenceMultimodalModel):
             self.dropout,
             batch_norm=self.batch_norm,
         )
-        self.output = MultiLayerPerceptron(
-            self.mlp_dims[-1],
-            [1],
-            self.dropout,
-            batch_norm=self.batch_norm,
-            activation=None,
-        )
+        self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def project_target(self, batch: Batch) -> Dict[str, torch.Tensor]:
         values = {name: self._target_feature(batch, name).detach() for name in self.non_id_features}

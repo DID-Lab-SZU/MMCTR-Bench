@@ -71,9 +71,7 @@ class AdaptedMixerFusion(_SequenceMultimodalModel):
         self.dnn = MultiLayerPerceptron(
             width, self.mlp_dims, self.dropout, batch_norm=self.batch_norm
         )
-        self.output = MultiLayerPerceptron(
-            self.mlp_dims[-1], [1], self.dropout, batch_norm=self.batch_norm, activation=None
-        )
+        self.output = torch.nn.Linear(self.mlp_dims[-1], 1)
 
     def forward_batch(self, batch: Batch) -> ModelOutput:
         if batch.sequence_length != self.sequence_length:
