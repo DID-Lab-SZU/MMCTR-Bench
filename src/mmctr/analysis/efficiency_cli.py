@@ -87,9 +87,9 @@ def run_efficiency(arguments: Namespace) -> int:
     model_name = arguments.model_name.lower()
     catalog_path = arguments.dataset_config or PROJECT_ROOT / "configs/datasets/catalog.yaml"
     model_config_dir = arguments.model_config_dir or PROJECT_ROOT / "configs/models"
-    data_config = load_dataset_catalog(
-        catalog_path, dataset_name, project_root=PROJECT_ROOT
-    )[dataset_name]
+    data_config = load_dataset_catalog(catalog_path, dataset_name, project_root=PROJECT_ROOT)[
+        dataset_name
+    ]
     parameters = load_model_config(model_config_dir, dataset_name, model_name)
     model_parameters = dict(parameters["model"], model_name=model_name)
     model_parameters = resolve_model_config(model_parameters, data_config)
@@ -111,18 +111,13 @@ def run_efficiency(arguments: Namespace) -> int:
     artifact_dir = Path(runtime_defaults(PROJECT_ROOT)["quantization_artifact_dir"])
     specification = model_spec(model_name)
     if specification.metadata.get("quantization_artifacts"):
-        model = create_model_from_artifacts(
-            model_name, model_parameters, data_config, artifact_dir
-        )
+        model = create_model_from_artifacts(model_name, model_parameters, data_config, artifact_dir)
     else:
         model = create_model(model_name, model_parameters, data_config)
     model.to(device)
 
     output = arguments.output or (
-        PROJECT_ROOT
-        / "outputs/analysis/efficiency"
-        / dataset_name
-        / model_name
+        PROJECT_ROOT / "outputs/analysis/efficiency" / dataset_name / model_name
     )
     output.mkdir(parents=True, exist_ok=True)
     results = {}

@@ -140,9 +140,7 @@ def build_parser() -> argparse.ArgumentParser:
     efficiency.add_argument("--model-name", default="dnn")
     efficiency.add_argument("--model-config-dir", type=Path)
     efficiency.add_argument("--cuda", type=int, default=0, help="CUDA index or -1 for CPU")
-    efficiency.add_argument(
-        "--mode", choices=("training", "inference", "both"), default="both"
-    )
+    efficiency.add_argument("--mode", choices=("training", "inference", "both"), default="both")
     efficiency.add_argument("--inference-split", choices=("train", "val", "test"), default="test")
     efficiency.add_argument("--batch-size", type=int)
     efficiency.add_argument("--warmup-steps", type=int, default=10)
