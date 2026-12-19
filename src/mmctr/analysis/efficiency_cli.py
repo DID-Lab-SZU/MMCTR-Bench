@@ -3,7 +3,7 @@
 from argparse import Namespace
 from pathlib import Path
 import json
-from typing import Dict, Iterable
+from typing import Any, Dict, Iterable
 
 import torch
 
@@ -49,7 +49,7 @@ def _training_step(model, optimizer, batch: Batch, phases: Iterable[AlternatingP
         optimizer.step_phase(phase.name)
 
 
-def _alternating_phases(model, training: Dict[str, object]):
+def _alternating_phases(model, training: Dict[str, Any]):
     specification = model_spec(str(training["model_name"]))
     if specification.metadata.get("alternating_optimization") != "gmmf_gan":
         return build_optimizer(
