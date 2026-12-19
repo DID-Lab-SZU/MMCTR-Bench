@@ -25,7 +25,6 @@ class EfficiencyProtocolTests(unittest.TestCase):
             examples_per_step=8,
             parameter_source=model,
             device="cpu",
-            input_fingerprint="data-v1",
         )
 
         self.assertEqual(5, len(calls))
@@ -37,6 +36,8 @@ class EfficiencyProtocolTests(unittest.TestCase):
         self.assertIsNone(report.peak_memory_bytes)
         self.assertIsNone(report.accelerator_name)
         self.assertEqual(torch.__version__, report.torch_version)
+        self.assertNotIn("fingerprint", report.to_dict())
+        self.assertNotIn("input_fingerprint", report.to_dict())
 
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "efficiency.json"
@@ -45,15 +46,14 @@ class EfficiencyProtocolTests(unittest.TestCase):
             payload = json.loads(path.read_text(encoding="utf-8"))
             payload["report"]["measured_steps"] = 9
             path.write_text(json.dumps(payload), encoding="utf-8")
-            with self.assertRaisesRegex(ContractError, "fingerprint"):
-                load_efficiency_report(path)
+            self.assertEqual(9, load_efficiency_report(path).measured_steps)
 
     def test_invalid_protocol_inputs_are_rejected(self):
         with self.assertRaisesRegex(ContractError, "measured_steps"):
             EfficiencyProtocol(warmup_steps=0, measured_steps=0)
         protocol = EfficiencyProtocol(warmup_steps=0, measured_steps=1)
         with self.assertRaisesRegex(ContractError, "examples_per_step"):
-            protocol.measure(lambda: None, 0, torch.nn.Linear(1, 1), "cpu", "data")
+            protocol.measure(lambda: None, 0, torch.nn.Linear(1, 1), "cpu")
 
 
 if __name__ == "__main__":

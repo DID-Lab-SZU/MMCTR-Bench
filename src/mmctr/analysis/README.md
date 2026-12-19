@@ -61,4 +61,11 @@ python -m mmctr.analysis.fusion.run --dataset antm2c --model make --method maf \
 Results: `outputs/analysis/<experiment>/<dataset>/<model>/<run-id>/result.json` and `result.csv`.
 Fusion reports identify structural adaptations; cold-start reports use `null` AUC for empty or single-class subsets.
 
-Efficiency measurements are available through the Python API in [efficiency.py](efficiency.py).
+Measure training and inference latency, throughput, parameter counts and peak memory with the CLI.
+The command uses one real batch and saves JSON reports under `outputs/analysis/efficiency/`.
+
+```bash
+python -m mmctr.cli efficiency --dataset-name antm2c --model-name dmf --mode both --cuda 0
+```
+
+Use `--mode training` or `--mode inference` for one measurement. Set `--warmup-steps`, `--measured-steps`, `--batch-size` and `--output` as needed. Batch transfer and data loading are excluded from the timed step.

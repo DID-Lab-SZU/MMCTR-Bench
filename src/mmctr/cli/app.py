@@ -54,6 +54,14 @@ def _run_train(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def _run_efficiency(arguments: argparse.Namespace) -> int:
+    """Measure one model's training and inference step efficiency."""
+    _configure_threads(arguments.num_threads)
+    from mmctr.analysis.efficiency_cli import run_efficiency
+
+    return run_efficiency(arguments)
+
+
 def _validate_config(arguments: argparse.Namespace) -> int:
     from mmctr.config import load_training_config
 
@@ -123,6 +131,26 @@ def build_parser() -> argparse.ArgumentParser:
 
     train = subparsers.add_parser("train", help="run an isolated training task")
     add_train_arguments(train)
+
+    efficiency = subparsers.add_parser(
+        "efficiency", help="measure model training and inference efficiency"
+    )
+    efficiency.add_argument("--dataset-name", default="antm2c")
+    efficiency.add_argument("--dataset-config", type=Path)
+    efficiency.add_argument("--model-name", default="dnn")
+    efficiency.add_argument("--model-config-dir", type=Path)
+    efficiency.add_argument("--cuda", type=int, default=0, help="CUDA index or -1 for CPU")
+    efficiency.add_argument(
+        "--mode", choices=("training", "inference", "both"), default="both"
+    )
+    efficiency.add_argument("--inference-split", choices=("train", "val", "test"), default="test")
+    efficiency.add_argument("--batch-size", type=int)
+    efficiency.add_argument("--warmup-steps", type=int, default=10)
+    efficiency.add_argument("--measured-steps", type=int, default=100)
+    efficiency.add_argument("--num-threads", type=int, default=1)
+    efficiency.add_argument("--seed", type=int, default=2025)
+    efficiency.add_argument("--output", type=Path, help="report directory")
+    efficiency.set_defaults(handler=_run_efficiency)
 
     validate = subparsers.add_parser(
         "validate-config", help="validate and resolve a training YAML file"

@@ -35,6 +35,13 @@ bash scripts/train_all_models.sh --dataset tiktok --gpus 0,1
 
 Results are saved under `outputs/training/`. Add `--validation-only` when comparing parameters; omit it for final testing.
 
+Optional self-supervised pretraining is available for MAKE and M3SRec. Pretrain an encoder, then use its weights to initialize CTR fine-tuning.
+
+```bash
+python -m mmctr.pretraining pretrain --model make --dataset antm2c --weights outputs/pretraining/make-antm2c.pt --cuda 0
+python -m mmctr.pretraining finetune --model make --dataset antm2c --weights outputs/pretraining/make-antm2c.pt --cuda 0
+```
+
 ## Analysis
 
 Run alignment, fusion, cold-start, or missing-modality experiments for one model at a time.
@@ -49,6 +56,7 @@ python -m mmctr.analysis.cold_start.run --dataset antm2c --model psrq \
   --lr 1e-3 --l2 1e-5 --max-epochs 20 --early-stop-patience 5
 python -m mmctr.analysis.robustness.run --dataset antm2c --model simcen --probability 0.3 \
   --lr 1e-4 --l2 1e-6 --dropout 0.2
+python -m mmctr.cli efficiency --dataset-name antm2c --model-name dmf --mode both --cuda 0
 ```
 
 ## Models
